@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ea">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>留声札 · Recall Folio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-in">
+  <a class="brand" href="#archive" aria-label="留声札首页"><span class="book" aria-hidden="true"></span><span>留声札 <i>Recall Folio</i></span></a>
+  <nav aria-label="主导航"><a href="#archive" id="archiveNav">记忆档案</a><a href="#chat" id="chatNav">与化身对话</a></nav>
+  <label class="scope"><span aria-hidden="true">◉</span><select id="shelf" aria-label="切换档案"><option value="personal">我的档案</option><option value="demo">虚构示例</option></select></label>
+</div></header>
+<main class="wrap">
+  <section id="archive">
+    <div class="hero"><div class="hero-copy">
+      <p class="kicker">RECALL FOLIO</p><h1>记忆档案<span class="dot">.</span></h1>
+      <p id="intro">把还记得的瞬间，写成可以回访的原始记录。</p>
+      <div class="actions"><button class="primary" id="newMemory">＋ 记录一段回忆</button><button id="switchShelf" class="linkbtn">试读虚构档案 ↗</button></div>
+    </div><div class="folio" aria-hidden="true"><div class="paper-back"></div><div class="paper"><div class="paper-cap">RECALL FOLIO <span>手记</span></div><div class="ruled"></div><div class="ink">留给未来的我</div></div><div class="folder"><span>记 忆 手 稿</span><i>Personal archive</i></div></div></div>
+    <div class="toolbar"><div class="section-title"><h2 id="listTitle">我的条目</h2><span id="count"></span></div><button id="export" class="plain">导出给家人的文字 ↓</button></div>
+    <div id="cards" class="cards"></div>
+  </section>
+  <section id="chat" hidden>
+    <p class="kicker">RECALL FOLIO</p><h1>与化身对话<span class="dot">.</span></h1>
+    <p class="subtitle" id="chatIntro"></p>
+    <form id="askForm" class="ask"><label for="question">你想回访哪段经历？</label><div class="ask-row"><input id="question" required maxlength="300" placeholder="例如：我为什么离开家乡？"><button class="primary">提问 ↗</button></div></form>
+    <div id="thread" aria-live="polite"></div>
+  </section>
+</main>
+<footer class="wrap"><span>留声札 <i>/ Recall Folio</i></span><span>档案保存在当前浏览器</span></footer>
+<dialog id="editor"><form id="editForm">
+  <div class="dialog-head"><h2>记录一段回忆</h2><button type="button" class="close" aria-label="关闭">×</button></div>
+  <label>标题<input id="title" required maxlength="100" placeholder="例如：第一次独自坐夜车"></label>
+  <label>记忆中的时间 <small>选填</small><input id="when" maxlength="60" placeholder="例如：大学毕业那年夏天"></label>
+  <label>我的讲述<textarea id="body" rows="5" maxlength="20000" placeholder="从一个具体的瞬间开始……"></textarea></label>
+  <div class="record-row"><button id="record" type="button" class="plain">录一段原声</button><span id="recordState" role="status"></span></div>
+  <audio id="previewAudio" controls hidden></audio>
+  <label class="check"><input type="checkbox" id="share">允许将这条回忆和修订导出给家人</label>
+  <p class="field-note">文字或录音至少填写一项。对话检索标题、文字和修订，录音可回放。</p>
+  <div class="actions end"><button class="primary" id="save">存入档案</button></div>
+</form></dialog>
+<dialog id="detail"><div class="dialog-head"><p class="kicker">记忆原件</p><button class="close" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog>
+<p role="status" id="toast" hidden></p>
+</body></html>
